@@ -1,0 +1,29 @@
+services:
+  db:
+    image: mariadb:10.6
+    container_name: osticket-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: osticket
+      MYSQL_USER: osticket
+      MYSQL_PASSWORD: osticketpass
+    volumes:
+      - db_data:/var/lib/mysql
+
+  osticket:
+    image: campbellsoftwaresolutions/osticket
+    container_name: osticket
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      MYSQL_HOST: db
+      MYSQL_DATABASE: osticket
+      MYSQL_USER: osticket
+      MYSQL_PASSWORD: osticketpass
+    depends_on:
+      - db
+
+volumes:
+  db_data:
